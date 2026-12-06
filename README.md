@@ -5,6 +5,7 @@ A bar button for [Omarchy](https://omarchy.org) that opens a searchable cheat-sh
 - Type to filter across all guides, **Tab** / **Shift-Tab** to switch guide, **↑ / ↓** to move, **Enter** (or click) to copy the keys/command, **Esc** to clear / close.
 - Hover a row for its example.
 - Colors follow your Omarchy theme.
+- Works on top, bottom, left and right bars.
 
 <p align="center">
   <img src="preview.png" alt="Neovim guide in the panel" width="400"/>
@@ -32,7 +33,7 @@ The restart is needed **only because of a bug in Omarchy**, not because of anyth
 
 ## Requirements
 
-- Omarchy (Hyprland + Quickshell) — the plugin is a bar widget for the Omarchy shell.
+- Omarchy (Hyprland + Quickshell) — the plugin is a bar widget for the Omarchy shell. Tested on Omarchy 4.5 / 4.6 (Qt 6.12), on both horizontal and vertical bars.
 - `wl-copy` from `wl-clipboard` (included with Omarchy) — used to copy the selected entry.
 - `omarchy-launch-editor` (part of Omarchy) — only used by `omarchy-shell qrg newGuide` to open a new guide in your editor.
 
