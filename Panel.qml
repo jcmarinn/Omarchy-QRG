@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "QrgSearch.js" as QrgSearch
 
@@ -20,7 +21,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color selectedBg: Util.alpha(fg, 0.1)
 
@@ -201,15 +202,15 @@ Panel {
             width: chipLabel.implicitWidth + Style.space(16)
             height: chipLabel.implicitHeight + Style.space(6)
             radius: height / 2
-            color: active ? Color.accent : "transparent"
+            color: active ? Commons.Color.accent : "transparent"
             border.width: 1
-            border.color: active ? Color.accent : Util.alpha(root.fg, 0.3)
+            border.color: active ? Commons.Color.accent : Util.alpha(root.fg, 0.3)
 
             Text {
               id: chipLabel
               anchors.centerIn: parent
               text: chip.modelData.name
-              color: chip.active ? Color.background : root.fg
+              color: chip.active ? Commons.Color.background : root.fg
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
               font.bold: chip.active
@@ -271,7 +272,7 @@ Panel {
                 Text {
                   anchors.centerIn: parent
                   text: legendItem.modelData.mark
-                  color: Color.background
+                  color: Commons.Color.background
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
                   font.bold: true
@@ -297,7 +298,7 @@ Panel {
         width: parent.width
         text: "\u26a0 " + (root.warnings[0] || "") + (root.warnings.length > 1 ? "  (+" + (root.warnings.length - 1) + " more)" : "")
         textFormat: Text.PlainText
-        color: Color.urgent
+        color: Commons.Color.urgent
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -360,7 +361,7 @@ Panel {
                 width: Math.min(implicitWidth, parent.width * 0.5)
                 text: row.isHeader ? "" : row.modelData.keys
                 textFormat: Text.PlainText
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.body
                 elide: Text.ElideRight
@@ -392,7 +393,7 @@ Panel {
                     Text {
                       anchors.centerIn: parent
                       text: parent.modelData
-                      color: Color.background
+                      color: Commons.Color.background
                       font.family: root.fontFamily
                       font.pixelSize: Style.font.caption
                       font.bold: true

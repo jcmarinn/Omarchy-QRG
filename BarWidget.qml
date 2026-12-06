@@ -30,8 +30,11 @@ BarWidget {
         if ("hostWidget" in target) target.hostWidget = root
     }
 
-    implicitWidth: button.implicitWidth
-    implicitHeight: button.implicitHeight
+    // Vertical bars (left/right): the button sizes itself from root.vertical /
+    // root.barSize; the widget just follows it and stays put at its start edge.
+    fixedEdge: vertical ? "start" : "center"
+    implicitWidth: vertical ? barSize : button.implicitWidth
+    implicitHeight: vertical ? button.implicitHeight : button.implicitHeight
 
     onBarChanged: injectPanel()
     onSettingsChanged: injectPanel()
